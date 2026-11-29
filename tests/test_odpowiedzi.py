@@ -153,3 +153,87 @@ def test_parse_json_reply_variants():
     assert O.parse_json_reply('Wynik: {"a": 3} koniec') == {"a": 3}
     with pytest.raises(ValueError):
         O.parse_json_reply("brak jsona")
+
+
+def test_evaluate_catches_robot_phrases():
+    good = {"szablony": ["platnosc-i-realizacja"], "wymaga_czlowieka": False,
+            "szkic": "Dzień dobry,\n\nwysyłka kurierem kosztuje 20 zł, powyżej 500 zł gratis, "
+                     "płatność z góry, realizacja 3-4 dni.\n\nPozdrawiam"}
+    assert _ok(O.evaluate(CASE, good, ALLOWED))
+    bad = dict(good, szkic=good["szkic"].replace(
+        "Pozdrawiam", "Pozostałe kwestie sprawdzi pracownik, który odpowie osobno.\n\nPozdrawiam"))
+    failed = [ch["nazwa"] for ch in O.evaluate(CASE, bad, ALLOWED) if not ch["ok"]]
+    assert failed == ["Brak zwrotów „z automatu”"]
+
+
+def test_skill_style_rules_present():
+    """Zasady z uwag drukarni (11.2026) muszą być w prompcie skilla."""
+    p = O._norm(O.build_prompt())
+    for phrase in ("może pani przesłać", "pełnych złotych", "w punktach", "plakaty na płótnie",
+                   "a nie tekst do wklejenia"):
+        assert phrase in p, phrase
+
+
+# --------------------------------------------------------------------------- dwa kroki: wybór szablonów
+def test_selection_prompt_has_index_only():
+    p = O.build_selection_prompt()
+    for t in TEMPLATES:
+        assert f"`{t['id']}`" in p
+    assert "Miejska 14" not in p                       # bez treści szablonów i faktów
+    assert '"szablony"' in p
+
+
+def test_prompt_with_selected_templates_only():
+    p = O.build_prompt(template_ids=["przygotowanie-plikow"])
+    assert "## szablon: przygotowanie-plikow" in p
+    assert "## szablon: obrazy-sklep" not in p
+    assert "wybrano szablony: przygotowanie-plikow" in p
+    none = O.build_prompt(template_ids=[])
+    assert "## szablon:" not in none and "żaden szablon nie pasował" in none
+    assert O.build_prompt().count("## szablon:") == len(TEMPLATES)      # domyślnie wszystkie
+
+
+@pytest.mark.parametrize("reply,expected", [
+    ({"szablony": ["przygotowanie-plikow", "nie-ma-takiego", "przygotowanie-plikow"]}, ["przygotowanie-plikow"]),
+    ('```json\n{"szablony": ["`obrazy-sklep`"], "powod": "x"}\n```', ["obrazy-sklep"]),
+    ({"szablony": "obrazy-sklep"}, ["obrazy-sklep"]),
+    ({"szablony": []}, []),
+    ({"szablony": ["obrazy-sklep", "obrazy-informacje", "zdjecie-za-slabe", "prosba-o-opinie"]},
+     ["obrazy-sklep", "obrazy-informacje", "zdjecie-za-slabe"]),
+])
+def test_parse_selection(reply, expected):
+    assert O.parse_selection(reply, IDS) == expected
+
+
+# --------------------------------------------------------------------------- wątki
+@pytest.mark.parametrize("text", [
+    "Dziękuję, 300 sztuk.\n\nW dniu pon., 23 lis 2026 o 10:12 Drukarnia Gutenberg <biuro@x.pl>\nnapisał(a):\n> Dzień dobry,\n> ile sztuk?",
+    "Dziękuję, 300 sztuk.\n\nW dniu 24.11.2026 o 14:05, Drukarnia Gutenberg pisze:\n> ile sztuk?",
+    "Dziękuję, 300 sztuk.\n\nOn Mon, Nov 23, 2026 at 10:12 AM Drukarnia <biuro@x.pl> wrote:\n> ile sztuk?",
+    "Dziękuję, 300 sztuk.\n\n-----Original Message-----\nFrom: biuro@x.pl\nile sztuk?",
+    "Dziękuję, 300 sztuk.\n\nOd: Drukarnia Gutenberg <biuro@x.pl>\nWysłano: poniedziałek, 23 listopada 2026 10:12\nile sztuk?",
+    "Dziękuję, 300 sztuk.\n> ile sztuk?",
+])
+def test_split_thread(text):
+    new, old = O.split_thread(text)
+    assert new == "Dziękuję, 300 sztuk."
+    assert "ile sztuk?" in old and not any(line.startswith(">") for line in old.splitlines())
+
+
+def test_split_thread_without_quote_or_only_quote():
+    assert O.split_thread("Od kiedy macie otwarte?\nPozdrawiam") == ("Od kiedy macie otwarte?\nPozdrawiam", "")
+    only = "> stara wiadomość"
+    assert O.split_thread(only) == (only, "")         # nic nie ginie
+
+
+def test_request_with_history():
+    req = O.build_request("PROMPT", "Zamawiam.\n\nW dniu 24.11.2026 o 14:05, Drukarnia pisze:\n> wycena 168 zł")
+    assert req.index("<historia>") < req.index("<wiadomosc>")
+    assert "wycena 168 zł" in req.split("<historia>")[1].split("</historia>")[0]
+    assert req.split("<wiadomosc>")[1].split("</wiadomosc>")[0].strip() == "Zamawiam."
+
+
+def test_thread_cases_have_history():
+    for c in CASES:
+        if c["id"].startswith("watek-"):
+            assert O.split_thread(c["wiadomosc"])[1], c["id"]

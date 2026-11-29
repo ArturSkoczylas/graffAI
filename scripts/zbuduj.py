@@ -33,11 +33,16 @@ def build_demo(out: Path) -> None:
     src = (O.ROOT / "demo" / "szablon.html").read_text(encoding="utf-8")
     templates = O.load_templates()
     data = {
-        "prompt": O.build_prompt(),
+        "promptCzesci": O.prompt_parts(),
+        "promptWyboru": O.build_selection_prompt(),
+        "naglowkiWyboru": {"brak": O.selected_header([]), "wzor": O.selected_header(["@@"])},
+        "watekWzorce": O.THREAD_PATTERNS,
+        "maxWybranych": O.MAX_SELECTED,
         "przypadki": O.load_cases(),
         "szablony": [{k: t.get(k) for k in ("id", "tytul", "kategoria", "tryb", "kiedy", "body")}
                      for t in templates],
         "dozwoloneKwoty": sorted(O.allowed_amounts()),
+        "zwrotyAutomatu": O.ROBOT_PHRASES,
     }
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     for mark in ("/*__DANE__*/null", "/*__WYCENA__*/"):

@@ -1,5 +1,6 @@
 # Fakty o firmie – jedyne źródło danych, których asystent może użyć poza szablonami.
-# Źródła: TEKSTY_MAILI.docx (szablony firmy) i strona gutenberg-drukarnia.pl (25.10.2026).
+# Źródła: TEKSTY_MAILI.docx (szablony firmy), strona gutenberg-drukarnia.pl (25.10.2026)
+# i odpowiedzi Beaty Kisielewicz na zapytania o współpracę (11.2026).
 # Zmieniasz cenę / godziny? Zmień TUTAJ i w szablonie, którego dotyczy (test to wychwyci tylko częściowo).
 
 firma:
@@ -46,6 +47,9 @@ terminy:
   standard_wg_formularza: ok. 2 dni robocze; ekspres na ten sam dzień
   obrazy_na_plotnie: 1 dzień roboczy
   zaproszenia: ok. 2 dni robocze (+ projekt ok. 1-2 dni)
+  wspolpraca_b2b: >-
+    standardowo 3-4 dni robocze + wysyłka; warto napisać, na kiedy zamówienie jest potrzebne –
+    układamy produkcję tak, żeby dotarło na czas; zamówienia ekspresowe też są możliwe
 
 cennik:   # wyłącznie ceny występujące w szablonach – innych NIE podajemy
   projekt_graficzny: 90 zł/h brutto (wizytówka zwykle ok. 1 h)
@@ -59,8 +63,49 @@ cennik:   # wyłącznie ceny występujące w szablonach – innych NIE podajemy
   wyostrzenie_zdjecia: 20 zł
   zaproszenia_urodzinowe_50szt_A5_na_A6: satynowy 300g 104 zł; kremowy płótno 120 zł
   koperty_A6_biale: 0,20 zł/szt.
+  koperty_ozdobne: 1 zł/szt. brutto
+  konfekcjonowanie: 0,50 zł/szt. (np. układanie personalizowanych wydruków w kolejności)
+  naklejki_z_logo_na_paczki: 107 zł/m2 brutto
   rabat_fotograf_lub_wspolpraca: 5% od cen na stronie
   pozostale: cennik na stronie https://gutenberg-drukarnia.pl/nasz-cennik-2026/ albo wycena pracownika
+
+oferta:
+  naklady: dowolne, bez dopłat za mały nakład; im większy nakład, tym niższa cena za sztukę
+  formaty: >-
+    dowolny format i kształt, bez dopłat za nietypowe formaty – liczymy, ile sztuk zmieści się
+    na arkuszu do druku, więc formaty A są najbardziej ekonomiczne
+  ksiazki: >-
+    od 1 szt.; oprawa miękka klejona i twarda klejona (oprawy szyto-klejonej nie wykonujemy);
+    wnętrza czarno-białe i kolorowe; druk na żądanie (POD) i w transzach; egzemplarz próbny – tak
+  zaproszenia: >-
+    w dowolnym formacie i kształcie: składane, wycinane o nietypowym kształcie, grawerowane
+    na pleksi lub sklejce; na papierach barwionych w masie z białym, złotym lub srebrnym nadrukiem
+  zlocenie: >-
+    dwa rodzaje: bezmatrycowe złotą folią (błyszczy się; na papierze kredowym laminowanym folią
+    soft touch) albo nadruk złotym tonerem (matowy metaliczny złoty; na każdym papierze, nawet
+    mocno fakturowanym); w obu można złocić elementy personalizowane, np. dane gości
+  personalizacja_z_pliku_klienta: >-
+    wielostronicowy PDF (1 strona = 1 szt.) liczymy jako jeden nakład, bez opłaty za
+    personalizację; dochodzi konfekcjonowanie; personalizacja kolorem specjalnym zawsze po naszej stronie
+  koperty: >-
+    ozdobne w wielu kolorach i formatach (głównie Keaykolour), możemy też sprowadzić koperty pod
+    zamówienie albo dokładać do zamówień koperty dostarczone przez klienta; B6 w kolorach: biały,
+    beżowy, błękitny, niebieski, zielony, ciemnozielony, żółty, brudny róż, ciemnoróżowy, czerwony,
+    szary, czarny, brązowy, ekologiczny
+  papiery: ozdobne (link papiery_ozdobne); możemy też sprowadzić papier pod indywidualne zamówienie
+
+wspolpraca_b2b:
+  wysylka_pod_marka: >-
+    wysyłamy zamówienia prosto do klientów partnera, pod jego marką – jego dane są nadawcą na
+    etykiecie; przy stałej współpracy bez dodatkowych opłat
+  dodatki_do_paczki: ulotki, podziękowania za zakup itp. oraz naklejka z logo partnera na paczce
+  etykieta_partnera: możemy nadać paczkę z etykietą od partnera (np. z Allegro) – bez dopłat
+  wysylka: 20 zł/paczkę (kurier lub paczkomat), gdy nadajemy na swojej etykiecie
+  integracja: zamówienia przez API albo folder na naszym serwerze FTP
+  cennik_partnerski: >-
+    przygotowujemy cennik online dla stałych partnerów (planowany na początek 2027 r.);
+    do tego czasu każde zamówienie wyceniamy indywidualnie
+  probne_zamowienie: zachęcamy do próbnego zamówienia, żeby zobaczyć jakość wydruków
 
 linki:
   sklep_obrazy: https://gutenberg-drukarnia.pl/sklep/obraz-na-plotnie/fotoobraz-z-wlasnego-zdjecia/
@@ -70,6 +115,9 @@ linki:
   papiery_ozdobne: https://gutenberg-drukarnia.pl/slubne/papiery-ozdobne/
   szablony_do_pobrania: https://gutenberg-drukarnia.pl/szablony/
   cennik: https://gutenberg-drukarnia.pl/nasz-cennik-2026/
+  realizacje_zaproszen_slubnych: https://gutenberg-drukarnia.pl/slubne/zaproszenia-slubne/
+  sklep_zaproszenia_slub: https://gutenberg-drukarnia.pl/kategoria-produktu/zaproszenia-okolicznosciowe/zaproszenia-na-slub/
+  papeteria_slubna: https://gutenberg-drukarnia.pl/slubne/papeteria-slubna/
 
 # Rozbieżności znalezione w szablonach – do wyjaśnienia z drukarnią.
 # Do tego czasu asystent stosuje regułę z pola „stosuj”.
@@ -83,11 +131,21 @@ sprzecznosci:
     opis: 20 zł (płatność) vs 25 zł / 50 zł (obrazy).
     stosuj: 20 zł dla zwykłych wydruków, 25/50 zł dla obrazów wg dłuższego boku.
   - temat: czas realizacji
-    opis: 3-4 dni (płatność) vs ok. 2 dni (formularz zlecenia, zaproszenia) vs 1 dzień (obrazy).
-    stosuj: termin z szablonu dotyczącego danego produktu; przy pilnych terminach – do pracownika.
+    opis: 3-4 dni (płatność, współpraca B2B) vs ok. 2 dni (formularz zlecenia, zaproszenia) vs 1 dzień (obrazy).
+    stosuj: >-
+      termin z szablonu dotyczącego danego produktu; przy pytaniach firm o stałą współpracę
+      i o gwarancję terminu – 3-4 dni robocze + wysyłka (terminy.wspolpraca_b2b); przy pilnych
+      terminach – do pracownika.
   - temat: personalizacja zaproszeń
-    opis: 1 zł/szt. (ślubne) vs 0,40 zł/szt. (urodzinowe).
-    stosuj: cena z szablonu właściwego dla rodzaju zaproszeń.
+    opis: >-
+      1 zł/szt. (ślubne) vs 0,40 zł/szt. (urodzinowe); gdy klient sam przysyła plik
+      z personalizacją – bez opłaty za personalizację, za to konfekcjonowanie 0,50 zł/szt.
+    stosuj: >-
+      opłata za personalizację tylko, gdy wpisujemy dane gości my (cena z szablonu właściwego dla
+      rodzaju zaproszeń); gotowy plik od klienta – konfekcjonowanie.
+  - temat: ceny naklejek
+    opis: 119 zł/m2 (naklejki wycinane) vs 107 zł/m2 (naklejki z logo na paczki dla partnera).
+    stosuj: 119 zł/m2 dla naklejek wycinanych, 107 zł/m2 tylko dla naklejek na paczki przy współpracy.
   - temat: marginesy zawieszek
     opis: 1,5 mm spadu i 2 mm do tekstu vs 2,5 mm spadu i 3 mm do tekstu.
     stosuj: wariant B (2,5/3 mm) – zgodny z ogólną instrukcją drukarni.

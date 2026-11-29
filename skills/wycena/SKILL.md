@@ -90,5 +90,9 @@ Kody wyjścia: 0 wycenione, 1 wycenione częściowo (książki bez ceny, pytania
 
 Podaj: cenę końcową (`Razem`), ceny pozycji, **wszystkie założenia** (pracownik musi je
 zweryfikować przed wysłaniem ceny klientowi), pytania do klienta i pozycje poza wyceną.
+
+Jeśli piszesz też szkic odpowiedzi dla klienta: kwoty w pełnych złotych (zaokrąglone, bez groszy),
+jako ceny brutto, z parametrami zamówienia w punktach, np. „format 12×17 cm, kreda mat 350g,
+druk jednostronny – 20 szt. – 90 zł brutto”. Styl odpowiedzi – patrz skill `odpowiedzi-klientom`.
 Nie wysyłaj klientowi ceny bez akceptacji pracownika. Przy błędzie 422 popraw dane – nie
 zmieniaj wartości „na siłę”, żeby wycena przeszła (np. nie podmieniaj papieru bez założenia).

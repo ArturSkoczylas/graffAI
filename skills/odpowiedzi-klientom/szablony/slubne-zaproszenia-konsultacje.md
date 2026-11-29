@@ -3,10 +3,11 @@ id: slubne-zaproszenia-konsultacje
 tytul: Zaproszenia ślubne – oferta, papiery, konsultacje
 kategoria: ślubne i okolicznościowe
 tryb: klient
-kiedy: Para młoda pyta o zaproszenia ślubne, papiery ozdobne, ceny, personalizację, spotkanie/konsultacje.
+kiedy: Para młoda lub sklep z zaproszeniami pyta o zaproszenia ślubne, papiery ozdobne, ceny, personalizację,
+  złocenie, koperty, formaty, spotkanie/konsultacje.
 uwagi: Wariant G mówi „nie trzeba się umawiać” – dotyczy oglądania papierów; konsultacje pakietowe (wariant
   C) warto umówić – do potwierdzenia z drukarnią.
-zrodlo: TEKSTY_MAILI.docx – ŚLUBNE – PAPIERY OZDOBNE
+zrodlo: TEKSTY_MAILI.docx – ŚLUBNE – PAPIERY OZDOBNE; warianty H–K – odpowiedzi Beaty Kisielewicz (11.2026)
 ---
 
 ### Wariant A – papiery ozdobne
@@ -43,3 +44,15 @@ Projekt proszę przygotować ze spadami 2,5 mm. Jeżeli zaproszenie ma mieć for
 
 ### Wariant G – dojazd
 Nasz adres to Wrocław, ul. Miejska 14 (Psie Pole, Zgorzelisko, wylot na Wilczyce). Biuro mamy czynne pon.-pt. w godz. 7.00-15.00. Nie trzeba się wcześniej umawiać, zapraszamy o dowolnej porze.
+
+### Wariant H – złocenie (dwa rodzaje)
+Mamy dwa rodzaje złocenia – bezmatrycowe złotą folią (będzie się błyszczeć, robimy je na papierze kredowym zalaminowanym folią soft touch) lub nadruk złotym tonerem (matowy metaliczny złoty). W obu przypadkach mamy możliwość złocenia elementów personalizowanych, np. danych gości. Toner możemy zastosować na każdym papierze, nawet mocno fakturowanym.
+
+### Wariant I – koperty
+Mamy koperty ozdobne w różnych kolorach i formatach, oferujemy też możliwość sprowadzenia kopert pod indywidualne zamówienia. Koperty B6 mamy w kolorach: biały, beżowy, błękitny, niebieski, zielony, ciemnozielony, żółty, brudny róż, ciemnoróżowy, czerwony, szary, czarny, brązowy i ekologiczny (głównie koperty Keaykolour). Koszt kopert ozdobnych to 1 zł/szt. brutto. Jeżeli mają Państwo własne koperty, to również można je do nas dostarczyć i będziemy je dokładać do zamówień :)
+
+### Wariant J – personalizacja z gotowego pliku
+Jeśli personalizację przygotowują Państwo sami (np. wielostronicowy PDF, 1 strona = 1 sztuka), nakład personalizowany liczymy jako jeden nakład. Przy wydrukach personalizowanych dochodzi konfekcjonowanie – wydruki zawsze układamy w otrzymanej kolejności, żeby mieć pewność, że mamy wszystkie sztuki. Koszt konfekcjonowania to 0,50 zł/szt.
+
+### Wariant K – formaty i realizacje
+Drukujemy zaproszenia w dowolnym formacie i kształcie. Możemy wykonać zaproszenia składane, wycinane o nietypowym kształcie, a nawet grawerowane na pleksi czy sklejce. Wykonujemy też zaproszenia na papierach barwionych w masie z białym/złotym/srebrnym nadrukiem. Sporo zdjęć realizacji znajdą Państwo na dole strony: https://gutenberg-drukarnia.pl/slubne/zaproszenia-slubne/ oraz w naszym sklepie: https://gutenberg-drukarnia.pl/kategoria-produktu/zaproszenia-okolicznosciowe/zaproszenia-na-slub/. Wykonujemy też wszystkie elementy papeterii ślubnej: https://gutenberg-drukarnia.pl/slubne/papeteria-slubna/

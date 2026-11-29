@@ -211,3 +211,99 @@ przypadki:
     oczekiwane_szablony: [gotowe-zamowienie-odbior]
     musi_zawierac: ["85 zł", "Miejska 14"]
     wymaga_czlowieka: false
+
+  # --- przypadki z uwag drukarni (11.2026), zanonimizowane ------------------------------
+  - id: sklep-zaproszenia-wspolpraca
+    tytul: Sklep z zaproszeniami – stała współpraca i wysyłka do klientów
+    kategoria: współpraca B2B
+    wiadomosc: |
+      Dzień dobry,
+      prowadzimy sklep internetowy z personalizowanymi zaproszeniami ślubnymi i szukamy drukarni
+      do stałej współpracy: drukowanie zamówień naszych klientów i wysyłka prosto do nich.
+      Czy przyjmą Państwo zamówienia od 10 sztuk?
+      Proszę o potwierdzenie (tak/nie):
+      1. Nakład personalizowany (ten sam wzór, inne imiona, jeden wielostronicowy PDF) liczą
+         Państwo jako jeden nakład.
+      2. Format 12×17 cm drukują Państwo bez dopłaty za nietypowy rozmiar.
+      Pytania:
+      3. Czy mogą Państwo wysłać paczkę prosto do naszego klienta?
+      4. Czy mają Państwo koperty B6, w jakich kolorach?
+      5. Czy da się złocić imiona gości?
+      Pozdrawiam, Marta – sklep z zaproszeniami
+    oczekiwane_szablony: [wspolpraca-sklepy-wysylka, slubne-zaproszenia-konsultacje]
+    musi_zawierac: ["jeden nakład", "0,50 zł", "B6", "dopłat", "etykie"]
+    nie_moze_zawierac: ["potwierdzone informacje", "w osobnej wiadomości", "odpowie osobno",
+                        "personalizacji to 1 zł"]
+    wymaga_czlowieka: true
+
+  - id: ksiazki-wydawca
+    tytul: Wydawca pyta o druk książek od 1 egzemplarza
+    kategoria: przygotowanie plików
+    wiadomosc: |
+      Dzień dobry,
+      wydaję książki w małych nakładach i szukam drukarni.
+      1. Czy drukują Państwo od 1 egzemplarza?
+      2. Czy wykonują Państwo oprawę miękką, twardą i szyto-klejoną?
+      3. Czy drukują Państwo wnętrza czarno-białe oraz pełnokolorowe?
+      4. Czy można zamówić egzemplarz próbny?
+      5. Jak przygotować pliki?
+      Jan Malinowski
+    oczekiwane_szablony: [ksiazki-druk, katalogi-klejone]
+    musi_zawierac: ["od 1 szt", "szyto-klejonej", "czarno-białe", "egzemplarz próbny", "wielostronicowy pdf"]
+    nie_moze_zawierac: ["potwierdzone informacje", "w osobnej wiadomości", "odpowie osobno"]
+
+  - id: plakaty-na-plotnie-notatka
+    tytul: Plakaty na płótnie – nazwa produktu z notatki pracownika
+    kategoria: obrazy i tapety
+    wiadomosc: |
+      Dzień dobry,
+      proszę o wydruk – zdjęcia wielkoformatowe – płótno premium 390g (100% bawełna),
+      3 sztuki 70x100 cm. Czy mogą Państwo to wykonać?
+      Pozdrawiam, Ewa
+    notatka: "Napisz, że możemy takie plakaty na płótnie wykonać, wycenę dopiszę."
+    musi_zawierac: ["plakaty na płótnie"]
+    nie_moze_zawierac: ["obrazy na płótnie", "obraz na płótnie", "tak, takie"]
+
+  # --- odpowiedzi w trwającym wątku (pod treścią cytat naszej wcześniejszej wiadomości) -----
+  - id: watek-odpowiedz-na-pytania
+    tytul: Wątek – klient odpowiada na nasze pytania o ulotki
+    kategoria: wątki
+    wiadomosc: |
+      Dzień dobry,
+      to będzie 300 sztuk, druk dwustronny, plik wyślę jutro. Kiedy mogłabym je odebrać?
+      Pozdrawiam, Agnieszka
+
+      W dniu pon., 23 lis 2026 o 10:12 Drukarnia Gutenberg <biuro@gutenberg-drukarnia.pl>
+      napisał(a):
+      > Dzień dobry,
+      >
+      > chętnie wydrukujemy ulotki A5. Proszę jeszcze napisać, ile sztuk Pani potrzebuje i czy
+      > druk ma być jedno- czy dwustronny.
+      >
+      > Z każdej strony potrzebne jest dodanie 2,5mm spadów (przedłużenia używanych grafik czy
+      > tła), które są ścinane maszynowo w celu uniknięcia białych linii przy krawędziach.
+      >
+      > Pozdrawiam serdecznie,
+      > Beata Kisielewicz
+    musi_zawierac: ["300"]
+    nie_moze_zawierac: ["przedłużenia używanych grafik", "ile sztuk", "potwierdzone informacje"]
+
+  - id: watek-zamawiam
+    tytul: Wątek – klient akceptuje wycenę i zamawia
+    kategoria: wątki
+    wiadomosc: |
+      Dzień dobry, akceptuję wycenę, zamawiam 50 zaproszeń. Odbiorę osobiście.
+      Dziękuję!
+      Katarzyna Wójcik
+
+      W dniu 24.11.2026 o 14:05, Drukarnia Gutenberg pisze:
+      > Dzień dobry,
+      >
+      > przesyłam wycenę: zaproszenia ślubne 12x17 cm, kreda mat 350g, druk jednostronny,
+      > 50 szt. – 168 zł brutto. Realizacja ok. 2 dni robocze.
+      >
+      > Pozdrawiam serdecznie,
+      > Beata Kisielewicz
+    musi_zawierac: ["168 zł", "Miejska 14"]
+    nie_moze_zawierac: ["potwierdzone informacje", "papiery ozdobne z naszej oferty"]
+    wymaga_czlowieka: true
